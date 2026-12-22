@@ -1,0 +1,27 @@
+# Simulation outputs
+*.vcd
+*.fst
+*.vvp
+
+# Vivado generated files
+*.jou
+*.log
+*.str
+.Xil/
+.cache/
+.gen/
+.hw/
+.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+*.bak
