@@ -1,0 +1,339 @@
+{
+  "original_file": "data/traffic_signs/traffic_dataset/train/_annotations.coco.json",
+  "cleaned_file": "data/traffic_signs/traffic_dataset/train/_annotations.cleaned.coco.json",
+  "total_annotations": 7527,
+  "modified_annotations": 22,
+  "remaining_invalid_boxes": 0,
+  "changes": [
+    {
+      "annotation_id": 434,
+      "original_bbox": [
+        0,
+        62,
+        463.64,
+        450.361
+      ],
+      "corrected_bbox": [
+        0,
+        62,
+        463.64,
+        450
+      ]
+    },
+    {
+      "annotation_id": 460,
+      "original_bbox": [
+        28,
+        6,
+        484.376,
+        506.032
+      ],
+      "corrected_bbox": [
+        28,
+        6,
+        484,
+        506
+      ]
+    },
+    {
+      "annotation_id": 1516,
+      "original_bbox": [
+        29,
+        108,
+        483.476,
+        401.234
+      ],
+      "corrected_bbox": [
+        29,
+        108,
+        483,
+        401.234
+      ]
+    },
+    {
+      "annotation_id": 1557,
+      "original_bbox": [
+        0,
+        8,
+        512,
+        504.473
+      ],
+      "corrected_bbox": [
+        0,
+        8,
+        512,
+        504
+      ]
+    },
+    {
+      "annotation_id": 1875,
+      "original_bbox": [
+        15,
+        0,
+        497.349,
+        423.348
+      ],
+      "corrected_bbox": [
+        15,
+        0,
+        497,
+        423.348
+      ]
+    },
+    {
+      "annotation_id": 1925,
+      "original_bbox": [
+        24,
+        0,
+        488.282,
+        448.737
+      ],
+      "corrected_bbox": [
+        24,
+        0,
+        488,
+        448.737
+      ]
+    },
+    {
+      "annotation_id": 2173,
+      "original_bbox": [
+        12,
+        2,
+        499.713,
+        510.303
+      ],
+      "corrected_bbox": [
+        12,
+        2,
+        499.713,
+        510
+      ]
+    },
+    {
+      "annotation_id": 2212,
+      "original_bbox": [
+        51,
+        36,
+        461.194,
+        475.702
+      ],
+      "corrected_bbox": [
+        51,
+        36,
+        461,
+        475.702
+      ]
+    },
+    {
+      "annotation_id": 2370,
+      "original_bbox": [
+        1,
+        2,
+        511.231,
+        509.606
+      ],
+      "corrected_bbox": [
+        1,
+        2,
+        511,
+        509.606
+      ]
+    },
+    {
+      "annotation_id": 2493,
+      "original_bbox": [
+        11,
+        72,
+        453.811,
+        440.229
+      ],
+      "corrected_bbox": [
+        11,
+        72,
+        453.811,
+        440
+      ]
+    },
+    {
+      "annotation_id": 2522,
+      "original_bbox": [
+        98,
+        69,
+        405.457,
+        443.378
+      ],
+      "corrected_bbox": [
+        98,
+        69,
+        405.457,
+        443
+      ]
+    },
+    {
+      "annotation_id": 2791,
+      "original_bbox": [
+        39,
+        79,
+        470.002,
+        433.072
+      ],
+      "corrected_bbox": [
+        39,
+        79,
+        470.002,
+        433
+      ]
+    },
+    {
+      "annotation_id": 3060,
+      "original_bbox": [
+        52,
+        32,
+        436.714,
+        480.231
+      ],
+      "corrected_bbox": [
+        52,
+        32,
+        436.714,
+        480
+      ]
+    },
+    {
+      "annotation_id": 3215,
+      "original_bbox": [
+        37,
+        4,
+        419.228,
+        508.48
+      ],
+      "corrected_bbox": [
+        37,
+        4,
+        419.228,
+        508
+      ]
+    },
+    {
+      "annotation_id": 3257,
+      "original_bbox": [
+        65,
+        31,
+        447.028,
+        389.103
+      ],
+      "corrected_bbox": [
+        65,
+        31,
+        447,
+        389.103
+      ]
+    },
+    {
+      "annotation_id": 3926,
+      "original_bbox": [
+        36,
+        47,
+        476.35,
+        239.363
+      ],
+      "corrected_bbox": [
+        36,
+        47,
+        476,
+        239.363
+      ]
+    },
+    {
+      "annotation_id": 4626,
+      "original_bbox": [
+        41,
+        3,
+        471.483,
+        509.099
+      ],
+      "corrected_bbox": [
+        41,
+        3,
+        471,
+        509
+      ]
+    },
+    {
+      "annotation_id": 5618,
+      "original_bbox": [
+        11,
+        66,
+        501.284,
+        446.331
+      ],
+      "corrected_bbox": [
+        11,
+        66,
+        501,
+        446
+      ]
+    },
+    {
+      "annotation_id": 5641,
+      "original_bbox": [
+        12,
+        27,
+        494.666,
+        485.286
+      ],
+      "corrected_bbox": [
+        12,
+        27,
+        494.666,
+        485
+      ]
+    },
+    {
+      "annotation_id": 5677,
+      "original_bbox": [
+        9,
+        0,
+        503.257,
+        459.629
+      ],
+      "corrected_bbox": [
+        9,
+        0,
+        503,
+        459.629
+      ]
+    },
+    {
+      "annotation_id": 5897,
+      "original_bbox": [
+        41,
+        60,
+        471.39,
+        430.042
+      ],
+      "corrected_bbox": [
+        41,
+        60,
+        471,
+        430.042
+      ]
+    },
+    {
+      "annotation_id": 7022,
+      "original_bbox": [
+        12,
+        62,
+        500.222,
+        449.845
+      ],
+      "corrected_bbox": [
+        12,
+        62,
+        500,
+        449.845
+      ]
+    }
+  ]
+}

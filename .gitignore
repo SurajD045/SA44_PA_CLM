@@ -21,7 +21,23 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-
+# MNIST downloaded dataset
+data/MNIST/
 # Temporary files
 *.tmp
+
 *.bak
+# Traffic-sign dataset
+data/
+
+# Model checkpoints and training outputs
+checkpoints/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Training and experiment temporary files
+*.pt
+*.pth
+*.ckpt

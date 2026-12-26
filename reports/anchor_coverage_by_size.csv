@@ -1,0 +1,10 @@
+Object Group,Configuration,Objects,Mean IoU,Median IoU,Coverage >= 0.5 (%),Coverage >= 0.7 (%)
+Small,A_Baseline,7,0.6185,0.7048,71.43,57.14
+Small,B_Larger,7,0.5797,0.7376,71.43,71.43
+Small,C_Wider,7,0.5797,0.7376,71.43,71.43
+Medium,A_Baseline,48,0.6488,0.6629,100.00,31.25
+Medium,B_Larger,48,0.6738,0.6789,100.00,43.75
+Medium,C_Wider,48,0.6738,0.6789,100.00,43.75
+Large,A_Baseline,505,0.4486,0.3882,36.44,10.89
+Large,B_Larger,505,0.7492,0.7370,99.80,57.82
+Large,C_Wider,505,0.7142,0.7185,99.80,55.25
