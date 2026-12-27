@@ -1,0 +1,24 @@
+
+read_verilog rtl/clm_core.v
+read_verilog rtl/clm_signed.v
+read_verilog rtl/zero_detector.v
+read_verilog rtl/clm_isolated.v
+read_verilog rtl/pa_clm_mac.v
+
+hierarchy -check -top pa_clm_mac
+
+proc
+opt
+fsm
+opt
+memory
+opt
+
+techmap
+opt
+
+check
+stat
+
+write_verilog -noattr reports/yosys/netlists/pa_clm_mac_netlist.v
+

@@ -41,3 +41,26 @@ __pycache__/
 *.pt
 *.pth
 *.ckpt
+
+# Vivado project-generated temporary files
+*.wdb
+*.pb
+*.jou
+*.log
+*.backup.*
+xsim.dir/
+vivado*.log
+vivado*.jou
+
+# Vivado generated project directories
+*.cache/
+*.hw/
+*.ip_user_files/
+
+# Simulation-generated outputs
+*.vcd
+*.fst
+*.vvp
+
+# Python environments and generated files
+.venv/

@@ -1,0 +1,10 @@
+-------------------------------------
+| Tool Version : Vivado v.2025.2
+| Date         : Sat Dec 26 23:30:48 2026
+| Host         : suraj-ASUS-TUF-Gaming-F16-FX607VJB-FX607VJB
+| Design       : checkpoint_pa_clm_hier_synth
+| Device       : xc7a35t-cpg236-1--
+-------------------------------------
+
+For more information on clockInfo.txt clock routing debug file see https://support.xilinx.com/s/article/000035660?language=en_US
+

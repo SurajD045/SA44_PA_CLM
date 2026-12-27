@@ -22,17 +22,19 @@ module pa_clm_mac (
 
     clm_isolated isolated_clm_inst (
 
-        .activation(activation),
-        .weight(weight),
+    .clk_valid(valid),
 
-        .product(product),
+    .activation(activation),
+    .weight(weight),
 
-        .zero_detect(zero_detect),
+    .product(product),
 
-        .isolated_activation(isolated_activation),
-        .isolated_weight(isolated_weight)
+    .zero_detect(zero_detect),
 
-    );
+    .isolated_activation(isolated_activation),
+    .isolated_weight(isolated_weight)
+
+);
 
     // 3. Sign extension from 8 bits to 32 bits
     wire signed [31:0] extended_product;

@@ -1,0 +1,22 @@
+
+read_verilog rtl/clm_core.v
+read_verilog rtl/clm_signed.v
+read_verilog rtl/baseline_mac.v
+
+hierarchy -check -top baseline_mac
+
+proc
+opt
+fsm
+opt
+memory
+opt
+
+techmap
+opt
+
+check
+stat
+
+write_verilog -noattr reports/yosys/netlists/baseline_mac_netlist.v
+

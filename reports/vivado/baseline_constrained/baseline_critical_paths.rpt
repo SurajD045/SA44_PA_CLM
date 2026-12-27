@@ -1,0 +1,783 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
+| Date         : Sat Dec 26 21:36:33 2026
+| Host         : suraj-ASUS-TUF-Gaming-F16-FX607VJB-FX607VJB running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_timing -delay_type max -max_paths 10 -file /home/suraj/SA44_PA_CLM/reports/vivado/baseline_constrained/baseline_critical_paths.rpt
+| Design       : baseline_mac
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             6.883ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[29]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        3.013ns  (logic 2.174ns (72.154%)  route 0.839ns (27.846%))
+  Logic Levels:           9  (CARRY4=8 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.078 r  accumulator_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.078    accumulator_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.415 r  accumulator_reg[28]_i_1/O[1]
+                         net (fo=1, unplaced)         0.000     5.415    accumulator_reg[28]_i_1_n_6
+                         FDRE                                         r  accumulator_reg[29]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[29]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[29]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.415    
+  -------------------------------------------------------------------
+                         slack                                  6.883    
+
+Slack (MET) :             6.889ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[31]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        3.007ns  (logic 2.168ns (72.098%)  route 0.839ns (27.902%))
+  Logic Levels:           9  (CARRY4=8 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.078 r  accumulator_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.078    accumulator_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     5.409 r  accumulator_reg[28]_i_1/O[3]
+                         net (fo=1, unplaced)         0.000     5.409    accumulator_reg[28]_i_1_n_4
+                         FDRE                                         r  accumulator_reg[31]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[31]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[31]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.409    
+  -------------------------------------------------------------------
+                         slack                                  6.889    
+
+Slack (MET) :             6.964ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[30]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.932ns  (logic 2.093ns (71.385%)  route 0.839ns (28.615%))
+  Logic Levels:           9  (CARRY4=8 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.078 r  accumulator_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.078    accumulator_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     5.334 r  accumulator_reg[28]_i_1/O[2]
+                         net (fo=1, unplaced)         0.000     5.334    accumulator_reg[28]_i_1_n_5
+                         FDRE                                         r  accumulator_reg[30]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[30]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[30]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.334    
+  -------------------------------------------------------------------
+                         slack                                  6.964    
+
+Slack (MET) :             6.988ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[28]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.908ns  (logic 2.069ns (71.149%)  route 0.839ns (28.851%))
+  Logic Levels:           9  (CARRY4=8 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     5.078 r  accumulator_reg[24]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     5.078    accumulator_reg[24]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.232     5.310 r  accumulator_reg[28]_i_1/O[0]
+                         net (fo=1, unplaced)         0.000     5.310    accumulator_reg[28]_i_1_n_7
+                         FDRE                                         r  accumulator_reg[28]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[28]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[28]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.310    
+  -------------------------------------------------------------------
+                         slack                                  6.988    
+
+Slack (MET) :             7.000ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[25]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.896ns  (logic 2.057ns (71.029%)  route 0.839ns (28.971%))
+  Logic Levels:           8  (CARRY4=7 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.298 r  accumulator_reg[24]_i_1/O[1]
+                         net (fo=1, unplaced)         0.000     5.298    accumulator_reg[24]_i_1_n_6
+                         FDRE                                         r  accumulator_reg[25]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[25]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[25]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.298    
+  -------------------------------------------------------------------
+                         slack                                  7.000    
+
+Slack (MET) :             7.006ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[27]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.890ns  (logic 2.051ns (70.969%)  route 0.839ns (29.031%))
+  Logic Levels:           8  (CARRY4=7 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     5.292 r  accumulator_reg[24]_i_1/O[3]
+                         net (fo=1, unplaced)         0.000     5.292    accumulator_reg[24]_i_1_n_4
+                         FDRE                                         r  accumulator_reg[27]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[27]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[27]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.292    
+  -------------------------------------------------------------------
+                         slack                                  7.006    
+
+Slack (MET) :             7.081ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[26]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.815ns  (logic 1.976ns (70.195%)  route 0.839ns (29.805%))
+  Logic Levels:           8  (CARRY4=7 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.256     5.217 r  accumulator_reg[24]_i_1/O[2]
+                         net (fo=1, unplaced)         0.000     5.217    accumulator_reg[24]_i_1_n_5
+                         FDRE                                         r  accumulator_reg[26]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[26]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[26]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.217    
+  -------------------------------------------------------------------
+                         slack                                  7.081    
+
+Slack (MET) :             7.105ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[24]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.791ns  (logic 1.952ns (69.939%)  route 0.839ns (30.061%))
+  Logic Levels:           8  (CARRY4=7 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.961 r  accumulator_reg[20]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.961    accumulator_reg[20]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.232     5.193 r  accumulator_reg[24]_i_1/O[0]
+                         net (fo=1, unplaced)         0.000     5.193    accumulator_reg[24]_i_1_n_7
+                         FDRE                                         r  accumulator_reg[24]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[24]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[24]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.193    
+  -------------------------------------------------------------------
+                         slack                                  7.105    
+
+Slack (MET) :             7.117ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[21]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.779ns  (logic 1.940ns (69.809%)  route 0.839ns (30.191%))
+  Logic Levels:           7  (CARRY4=6 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.337     5.181 r  accumulator_reg[20]_i_1/O[1]
+                         net (fo=1, unplaced)         0.000     5.181    accumulator_reg[20]_i_1_n_6
+                         FDRE                                         r  accumulator_reg[21]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[21]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[21]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.181    
+  -------------------------------------------------------------------
+                         slack                                  7.117    
+
+Slack (MET) :             7.123ns  (required time - arrival time)
+  Source:                 accumulator_reg[1]/C
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            accumulator_reg[23]/D
+                            (rising edge-triggered cell FDRE clocked by sys_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             sys_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (sys_clk rise@10.000ns - sys_clk rise@0.000ns)
+  Data Path Delay:        2.773ns  (logic 1.934ns (69.744%)  route 0.839ns (30.256%))
+  Logic Levels:           7  (CARRY4=6 LUT6=1)
+  Clock Path Skew:        -0.145ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.079ns = ( 12.079 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.402ns
+    Clock Pessimism Removal (CPR):    0.178ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock sys_clk rise edge)    0.000     0.000 r  
+                                                      0.000     0.000 r  clk (IN)
+                         net (fo=0)                   0.000     0.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.923     0.923 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.800     1.722    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.096     1.818 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.584     2.402    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_fdre_C_Q)         0.478     2.880 r  accumulator_reg[1]/Q
+                         net (fo=3, unplaced)         0.830     3.710    accumulator_OBUF[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     3.834 r  accumulator[0]_i_5/O
+                         net (fo=1, unplaced)         0.000     3.834    accumulator[0]_i_5_n_0
+                         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.533     4.367 r  accumulator_reg[0]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.009     4.376    accumulator_reg[0]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.493 r  accumulator_reg[4]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.493    accumulator_reg[4]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.610 r  accumulator_reg[8]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.610    accumulator_reg[8]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.727 r  accumulator_reg[12]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.727    accumulator_reg[12]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117     4.844 r  accumulator_reg[16]_i_1/CO[3]
+                         net (fo=1, unplaced)         0.000     4.844    accumulator_reg[16]_i_1_n_0
+                         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.331     5.175 r  accumulator_reg[20]_i_1/O[3]
+                         net (fo=1, unplaced)         0.000     5.175    accumulator_reg[20]_i_1_n_4
+                         FDRE                                         r  accumulator_reg[23]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock sys_clk rise edge)   10.000    10.000 r  
+                                                      0.000    10.000 r  clk (IN)
+                         net (fo=0)                   0.000    10.000    clk
+                         IBUF (Prop_ibuf_I_O)         0.789    10.789 r  clk_IBUF_inst/O
+                         net (fo=1, unplaced)         0.760    11.549    clk_IBUF
+                         BUFG (Prop_bufg_I_O)         0.091    11.640 r  clk_IBUF_BUFG_inst/O
+                         net (fo=32, unplaced)        0.439    12.079    clk_IBUF_BUFG
+                         FDRE                                         r  accumulator_reg[23]/C
+                         clock pessimism              0.178    12.257    
+                         clock uncertainty           -0.035    12.222    
+                         FDRE (Setup_fdre_C_D)        0.076    12.298    accumulator_reg[23]
+  -------------------------------------------------------------------
+                         required time                         12.298    
+                         arrival time                          -5.175    
+  -------------------------------------------------------------------
+                         slack                                  7.123    
+
+
+
+

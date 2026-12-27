@@ -3,6 +3,7 @@
 
 module tb_clm_isolated;
 
+    reg valid;
     reg signed [3:0] activation;
     reg signed [3:0] weight;
 
@@ -14,10 +15,10 @@ module tb_clm_isolated;
 
     integer i, j;
     integer pass_count, fail_count;
-
-    reg signed [7:0] expected;
+    integer expected;
 
     clm_isolated uut (
+        .clk_valid(valid),
         .activation(activation),
         .weight(weight),
         .product(product),
@@ -34,11 +35,13 @@ module tb_clm_isolated;
         pass_count = 0;
         fail_count = 0;
 
-        for (i = -7; i <= 7; i = i + 1) begin
-            for (j = -7; j <= 7; j = j + 1) begin
+        // Exhaustive signed INT4 verification.
+        for (i = -8; i <= 7; i = i + 1) begin
+            for (j = -8; j <= 7; j = j + 1) begin
 
                 activation = i;
                 weight = j;
+                valid = 1'b1;
 
                 expected = i * j;
 
@@ -57,7 +60,7 @@ module tb_clm_isolated;
                      isolated_weight !== 0)) begin
 
                     $display(
-                        "FAIL: Isolation error A=%0d B=%0d",
+                        "FAIL: Zero isolation A=%0d B=%0d",
                         i, j
                     );
                     fail_count = fail_count + 1;
@@ -80,8 +83,48 @@ module tb_clm_isolated;
             end
         end
 
+        // Additional test: invalid cycle with nonzero operands.
+        valid = 1'b0;
+        activation = 5;
+        weight = 6;
+
+        #10;
+
+        if (isolated_activation !== 0 ||
+            isolated_weight !== 0 ||
+            product !== 0) begin
+
+            $display("FAIL: Invalid-cycle isolation");
+            fail_count = fail_count + 1;
+
+        end
+        else begin
+            $display("PASS: Invalid-cycle isolation");
+            pass_count = pass_count + 1;
+        end
+
+        // Additional test: valid cycle after invalid cycle.
+        valid = 1'b1;
+        activation = 5;
+        weight = 6;
+
+        #10;
+
+        if (isolated_activation !== 5 ||
+            isolated_weight !== 6 ||
+            product !== 30) begin
+
+            $display("FAIL: Valid-cycle recovery");
+            fail_count = fail_count + 1;
+
+        end
+        else begin
+            $display("PASS: Valid-cycle recovery");
+            pass_count = pass_count + 1;
+        end
+
         $display("--------------------------------");
-        $display("ISOLATED CLM VERIFICATION");
+        $display("VALID-CONTROLLED CLM ISOLATION");
         $display("Total tests : %0d", pass_count + fail_count);
         $display("Passed      : %0d", pass_count);
         $display("Failed      : %0d", fail_count);
@@ -92,3 +135,4 @@ module tb_clm_isolated;
     end
 
 endmodule
+

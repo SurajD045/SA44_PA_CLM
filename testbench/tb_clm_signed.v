@@ -10,8 +10,7 @@ module tb_clm_signed;
 
     integer i, j;
     integer pass_count, fail_count;
-
-    reg signed [7:0] expected;
+    integer expected;
 
     clm_signed uut (
         .activation(activation),
@@ -27,12 +26,12 @@ module tb_clm_signed;
         pass_count = 0;
         fail_count = 0;
 
-        for (i = -7; i <= 7; i = i + 1) begin
-            for (j = -7; j <= 7; j = j + 1) begin
+        // Test every possible signed INT4 input combination.
+        for (i = -8; i <= 7; i = i + 1) begin
+            for (j = -8; j <= 7; j = j + 1) begin
 
                 activation = i;
                 weight = j;
-
                 expected = i * j;
 
                 #10;
@@ -51,15 +50,16 @@ module tb_clm_signed;
             end
         end
 
-        $display("--------------------------------");
-        $display("SIGNED CLM VERIFICATION");
+        $display("------------------------------");
+        $display("SIGNED INT4 CLM VERIFICATION");
         $display("Total tests : %0d", pass_count + fail_count);
         $display("Passed      : %0d", pass_count);
         $display("Failed      : %0d", fail_count);
-        $display("--------------------------------");
+        $display("------------------------------");
 
         $finish;
 
     end
 
 endmodule
+

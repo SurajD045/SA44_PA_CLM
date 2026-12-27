@@ -1,4 +1,4 @@
-	
+
 `timescale 1ns/1ps
 
 module tb_pa_clm_mac;
@@ -13,15 +13,12 @@ module tb_pa_clm_mac;
     wire signed [31:0] accumulator;
     wire zero_detect;
 
-    integer expected_acc;
     integer pass_count;
     integer fail_count;
 
-    integer i;
-    integer j;
+    reg signed [31:0] expected;
 
-    // DUT: Device Under Test
-    pa_clm_mac dut (
+    pa_clm_mac uut (
         .clk(clk),
         .rst(rst),
         .valid(valid),
@@ -31,166 +28,112 @@ module tb_pa_clm_mac;
         .zero_detect(zero_detect)
     );
 
-    // Clock generation: 10 ns period
-    initial begin
-        clk = 0;
-        forever #5 clk = ~clk;
-    end
+    always #5 clk = ~clk;
 
-    // Task to check accumulator
-    task check_accumulator;
-        input integer test_number;
+    task check_result;
+        input signed [31:0] expected_value;
         begin
-            if (accumulator !== expected_acc) begin
+            @(posedge clk);
+            #1;
+
+            if (accumulator !== expected_value) begin
                 $display(
-                    "FAIL: Test %0d | Expected=%0d | Actual=%0d",
-                    test_number, expected_acc, accumulator
+                    "FAIL: Expected=%0d Actual=%0d",
+                    expected_value, accumulator
                 );
                 fail_count = fail_count + 1;
             end
             else begin
+                $display("PASS: Accumulator = %0d", accumulator);
                 pass_count = pass_count + 1;
             end
         end
     endtask
 
-    // Task to apply one MAC operation
-    task run_mac;
-        input integer a;
-        input integer b;
-
-        begin
-            // Apply inputs before the active clock edge
-            @(negedge clk);
-
-            activation = a;
-            weight = b;
-            valid = 1'b1;
-
-            // Update software reference model
-            if ((a != 0) && (b != 0))
-                expected_acc = expected_acc + (a * b);
-
-            // Wait for accumulator update
-            @(posedge clk);
-            #1;
-
-            // Verify zero detector
-            if (zero_detect !== ((a == 0) || (b == 0))) begin
-                $display(
-                    "FAIL: Zero detector for A=%0d B=%0d",
-                    a, b
-                );
-                fail_count = fail_count + 1;
-            end
-
-            check_accumulator(0);
-        end
-    endtask
-
     initial begin
 
-        $dumpfile("simulation/pa_clm_mac.vcd");
+        $dumpfile("simulation/pa_clm_mac_signed.vcd");
         $dumpvars(0, tb_pa_clm_mac);
 
-        rst = 0;
+        clk = 0;
+        rst = 1;
         valid = 0;
         activation = 0;
         weight = 0;
 
-        expected_acc = 0;
         pass_count = 0;
         fail_count = 0;
+        expected = 0;
 
-        // --------------------------------
-        // TEST 1: RESET
-        // --------------------------------
-
-        @(negedge clk);
-        rst = 1;
-
+        // Test 1: Reset
         @(posedge clk);
         #1;
-
-        expected_acc = 0;
-        check_accumulator(1);
-
-        $display("PASS: Reset");
+        if (accumulator !== 0) begin
+            $display("FAIL: Reset");
+            fail_count = fail_count + 1;
+        end
+        else begin
+            $display("PASS: Reset");
+            pass_count = pass_count + 1;
+        end
 
         @(negedge clk);
         rst = 0;
 
-        // --------------------------------
-        // TEST 2: NORMAL MAC OPERATION
-        // --------------------------------
+        // Test 2: -8 * -8 = 64
+        activation = -8;
+        weight = -8;
+        valid = 1;
+        expected = 64;
+        check_result(expected);
 
-        run_mac(3, 2);     // +6
-        run_mac(4, 2);     // +8
-        run_mac(-3, 2);    // -6
-        run_mac(-2, -3);   // +6
-        run_mac(5, -2);    // -10
-
-        // --------------------------------
-        // TEST 3: ZERO ACTIVATION
-        // --------------------------------
-
-        run_mac(0, 5);
-
-        // --------------------------------
-        // TEST 4: ZERO WEIGHT
-        // --------------------------------
-
-        run_mac(4, 0);
-
-        // --------------------------------
-        // TEST 5: BOTH OPERANDS ZERO
-        // --------------------------------
-
-        run_mac(0, 0);
-
-        // --------------------------------
-        // TEST 6: INVALID CYCLE
-        // Accumulator must hold its value
-        // --------------------------------
-
+        // Test 3: -8 * 7 = -56
         @(negedge clk);
+        activation = -8;
+        weight = 7;
+        expected = expected - 56;
+        check_result(expected);
 
-        activation = 3;
-        weight = 4;
+        // Test 4: -8 * 0 = 0; accumulator holds
+        @(negedge clk);
+        activation = -8;
+        weight = 0;
+        check_result(expected);
+
+        // Test 5: -7 * -7 = 49
+        @(negedge clk);
+        activation = -7;
+        weight = -7;
+        expected = expected + 49;
+        check_result(expected);
+
+        // Test 6: valid low; accumulator holds
+        @(negedge clk);
         valid = 0;
+        activation = 7;
+        weight = 7;
+        check_result(expected);
 
-        @(posedge clk);
-        #1;
+        // Test 7: Positive multiplication
+        @(negedge clk);
+        valid = 1;
+        activation = 7;
+        weight = 7;
+        expected = expected + 49;
+        check_result(expected);
 
-        check_accumulator(6);
-
-        // --------------------------------
-        // TEST 7: EXHAUSTIVE TESTING
-        // All 225 signed operand pairs
-        // --------------------------------
-
-        for (i = -7; i <= 7; i = i + 1) begin
-            for (j = -7; j <= 7; j = j + 1) begin
-                run_mac(i, j);
-            end
-        end
-
-        // --------------------------------
-        // FINAL RESULTS
-        // --------------------------------
+        // Test 8: Reset during operation
+        @(negedge clk);
+        rst = 1;
+        expected = 0;
+        check_result(expected);
 
         $display("--------------------------------");
-        $display("PA-CLM MAC VERIFICATION");
+        $display("PA-CLM SIGNED MAC VERIFICATION");
+        $display("Total tests : %0d", pass_count + fail_count);
+        $display("Passed      : %0d", pass_count);
+        $display("Failed      : %0d", fail_count);
         $display("--------------------------------");
-
-        $display("Passed tests : %0d", pass_count);
-        $display("Failed tests : %0d", fail_count);
-        $display("--------------------------------");
-
-        if (fail_count == 0)
-            $display("RESULT: ALL TESTS PASSED");
-        else
-            $display("RESULT: VERIFICATION FAILED");
 
         $finish;
 

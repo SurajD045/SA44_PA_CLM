@@ -1,6 +1,8 @@
 
 module clm_isolated (
 
+    input wire clk_valid,
+
     input wire signed [3:0] activation,
     input wire signed [3:0] weight,
 
@@ -20,14 +22,19 @@ module clm_isolated (
         .zero_detect(zero_detect)
     );
 
-    // Step 2: Operand isolation
+    // Step 2: Combine invalid-cycle and zero-operand conditions
+    wire isolate;
+
+    assign isolate = !clk_valid || zero_detect;
+
+    // Step 3: Operand isolation
     assign isolated_activation =
-        zero_detect ? 4'b0000 : activation;
+        isolate ? 4'b0000 : activation;
 
     assign isolated_weight =
-        zero_detect ? 4'b0000 : weight;
+        isolate ? 4'b0000 : weight;
 
-    // Step 3: Connect isolated operands to signed CLM
+    // Step 4: Connect isolated operands to signed CLM
     clm_signed clm_inst (
         .activation(isolated_activation),
         .weight(isolated_weight),
@@ -35,3 +42,4 @@ module clm_isolated (
     );
 
 endmodule
+
