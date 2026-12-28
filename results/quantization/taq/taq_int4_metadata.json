@@ -1,0 +1,466 @@
+{
+    "method": "TAQ INT4",
+    "bits": 4,
+    "qmin": -8,
+    "qmax": 7,
+    "rounding": "nearest",
+    "scale_source": "MSE per-output-channel scale search",
+    "taq_checkpoint_epoch": 5,
+    "taq_fp32_map": 0.6455129990970154,
+    "quantized_layers": 35,
+    "quantized_weights": 28551104,
+    "overall_reconstruction_mse": 6.727611120884657e-05,
+    "saturated_weights": 0,
+    "saturation_percent": 0.0,
+    "ideal_fp32_weight_storage_mib": 108.913818359375,
+    "packed_int4_weight_storage_mib": 13.614227294921875,
+    "layers": [
+        {
+            "layer": "backbone.body.conv1.weight",
+            "shape": [
+                64,
+                3,
+                7,
+                7
+            ],
+            "weights": 9408,
+            "mse": 1.6568628780078143e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer1.0.conv1.weight",
+            "shape": [
+                64,
+                64,
+                3,
+                3
+            ],
+            "weights": 36864,
+            "mse": 2.3713244445389137e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer1.0.conv2.weight",
+            "shape": [
+                64,
+                64,
+                3,
+                3
+            ],
+            "weights": 36864,
+            "mse": 7.046783866826445e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer1.1.conv1.weight",
+            "shape": [
+                64,
+                64,
+                3,
+                3
+            ],
+            "weights": 36864,
+            "mse": 1.5436495232279412e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer1.1.conv2.weight",
+            "shape": [
+                64,
+                64,
+                3,
+                3
+            ],
+            "weights": 36864,
+            "mse": 0.00014146573084872216,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer2.0.conv1.weight",
+            "shape": [
+                128,
+                64,
+                3,
+                3
+            ],
+            "weights": 73728,
+            "mse": 4.88617979499395e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer2.0.conv2.weight",
+            "shape": [
+                128,
+                128,
+                3,
+                3
+            ],
+            "weights": 147456,
+            "mse": 4.130105662625283e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer2.0.downsample.0.weight",
+            "shape": [
+                128,
+                64,
+                1,
+                1
+            ],
+            "weights": 8192,
+            "mse": 6.120265607023612e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer2.1.conv1.weight",
+            "shape": [
+                128,
+                128,
+                3,
+                3
+            ],
+            "weights": 147456,
+            "mse": 1.109430922952015e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer2.1.conv2.weight",
+            "shape": [
+                128,
+                128,
+                3,
+                3
+            ],
+            "weights": 147456,
+            "mse": 3.956254295189865e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer3.0.conv1.weight",
+            "shape": [
+                256,
+                128,
+                3,
+                3
+            ],
+            "weights": 294912,
+            "mse": 6.5822982833196875e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer3.0.conv2.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 1.3663839126820676e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer3.0.downsample.0.weight",
+            "shape": [
+                256,
+                128,
+                1,
+                1
+            ],
+            "weights": 32768,
+            "mse": 8.952869393397123e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer3.1.conv1.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 4.547712251223857e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer3.1.conv2.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 2.4230148483184166e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer4.0.conv1.weight",
+            "shape": [
+                512,
+                256,
+                3,
+                3
+            ],
+            "weights": 1179648,
+            "mse": 3.0484363833238604e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer4.0.conv2.weight",
+            "shape": [
+                512,
+                512,
+                3,
+                3
+            ],
+            "weights": 2359296,
+            "mse": 3.2201922294916585e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer4.0.downsample.0.weight",
+            "shape": [
+                512,
+                256,
+                1,
+                1
+            ],
+            "weights": 131072,
+            "mse": 5.8611953136278316e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer4.1.conv1.weight",
+            "shape": [
+                512,
+                512,
+                3,
+                3
+            ],
+            "weights": 2359296,
+            "mse": 2.331359610252548e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.body.layer4.1.conv2.weight",
+            "shape": [
+                512,
+                512,
+                3,
+                3
+            ],
+            "weights": 2359296,
+            "mse": 0.0007472749566659331,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.inner_blocks.0.0.weight",
+            "shape": [
+                256,
+                64,
+                1,
+                1
+            ],
+            "weights": 16384,
+            "mse": 6.311073229881003e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.inner_blocks.1.0.weight",
+            "shape": [
+                256,
+                128,
+                1,
+                1
+            ],
+            "weights": 32768,
+            "mse": 3.239315265091136e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.inner_blocks.2.0.weight",
+            "shape": [
+                256,
+                256,
+                1,
+                1
+            ],
+            "weights": 65536,
+            "mse": 1.6468888134113513e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.inner_blocks.3.0.weight",
+            "shape": [
+                256,
+                512,
+                1,
+                1
+            ],
+            "weights": 131072,
+            "mse": 9.084455996344332e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.layer_blocks.0.0.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 2.02994306164328e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.layer_blocks.1.0.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 2.01790066967078e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.layer_blocks.2.0.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 2.041875632130541e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "backbone.fpn.layer_blocks.3.0.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 1.988215899473289e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "rpn.head.conv.0.0.weight",
+            "shape": [
+                256,
+                256,
+                3,
+                3
+            ],
+            "weights": 589824,
+            "mse": 7.846490461815847e-07,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "rpn.head.cls_logits.weight",
+            "shape": [
+                3,
+                256,
+                1,
+                1
+            ],
+            "weights": 768,
+            "mse": 1.1064773389080074e-05,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "rpn.head.bbox_pred.weight",
+            "shape": [
+                12,
+                256,
+                1,
+                1
+            ],
+            "weights": 3072,
+            "mse": 5.725988216909172e-07,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "roi_heads.box_head.fc6.weight",
+            "shape": [
+                1024,
+                12544
+            ],
+            "weights": 12845056,
+            "mse": 1.5122972740755358e-07,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "roi_heads.box_head.fc7.weight",
+            "shape": [
+                1024,
+                1024
+            ],
+            "weights": 1048576,
+            "mse": 1.688222596385458e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "roi_heads.box_predictor.cls_score.weight",
+            "shape": [
+                57,
+                1024
+            ],
+            "weights": 58368,
+            "mse": 3.1498207135882694e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        },
+        {
+            "layer": "roi_heads.box_predictor.bbox_pred.weight",
+            "shape": [
+                228,
+                1024
+            ],
+            "weights": 233472,
+            "mse": 1.7608513189770747e-06,
+            "saturated_values": 0,
+            "saturation_percent": 0.0
+        }
+    ]
+}

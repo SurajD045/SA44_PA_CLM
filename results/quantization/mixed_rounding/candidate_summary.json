@@ -1,0 +1,252 @@
+[
+    {
+        "p": 0.0,
+        "reconstruction_mse": 0.00027325300377941953,
+        "candidate_file": "mixed_p_00.pt"
+    },
+    {
+        "p": 0.01,
+        "reconstruction_mse": 0.0002627991469879686,
+        "candidate_file": "mixed_p_01.pt"
+    },
+    {
+        "p": 0.02,
+        "reconstruction_mse": 0.00025492458093396154,
+        "candidate_file": "mixed_p_02.pt"
+    },
+    {
+        "p": 0.03,
+        "reconstruction_mse": 0.0002471758624069536,
+        "candidate_file": "mixed_p_03.pt"
+    },
+    {
+        "p": 0.04,
+        "reconstruction_mse": 0.00023960197255458736,
+        "candidate_file": "mixed_p_04.pt"
+    },
+    {
+        "p": 0.05,
+        "reconstruction_mse": 0.00023216727801433576,
+        "candidate_file": "mixed_p_05.pt"
+    },
+    {
+        "p": 0.06,
+        "reconstruction_mse": 0.00022492292513448008,
+        "candidate_file": "mixed_p_06.pt"
+    },
+    {
+        "p": 0.07,
+        "reconstruction_mse": 0.00021782552128125075,
+        "candidate_file": "mixed_p_07.pt"
+    },
+    {
+        "p": 0.08,
+        "reconstruction_mse": 0.0002109501326455723,
+        "candidate_file": "mixed_p_08.pt"
+    },
+    {
+        "p": 0.09,
+        "reconstruction_mse": 0.0002041658877871858,
+        "candidate_file": "mixed_p_09.pt"
+    },
+    {
+        "p": 0.1,
+        "reconstruction_mse": 0.00019753696504416153,
+        "candidate_file": "mixed_p_10.pt"
+    },
+    {
+        "p": 0.11,
+        "reconstruction_mse": 0.0001911128665843441,
+        "candidate_file": "mixed_p_11.pt"
+    },
+    {
+        "p": 0.12,
+        "reconstruction_mse": 0.00018487924716772096,
+        "candidate_file": "mixed_p_12.pt"
+    },
+    {
+        "p": 0.13,
+        "reconstruction_mse": 0.00017879934087638237,
+        "candidate_file": "mixed_p_13.pt"
+    },
+    {
+        "p": 0.14,
+        "reconstruction_mse": 0.0001728199797242063,
+        "candidate_file": "mixed_p_14.pt"
+    },
+    {
+        "p": 0.15,
+        "reconstruction_mse": 0.00016702070691693128,
+        "candidate_file": "mixed_p_15.pt"
+    },
+    {
+        "p": 0.16,
+        "reconstruction_mse": 0.0001613530148135575,
+        "candidate_file": "mixed_p_16.pt"
+    },
+    {
+        "p": 0.17,
+        "reconstruction_mse": 0.000155885128818854,
+        "candidate_file": "mixed_p_17.pt"
+    },
+    {
+        "p": 0.18,
+        "reconstruction_mse": 0.00015057807009963783,
+        "candidate_file": "mixed_p_18.pt"
+    },
+    {
+        "p": 0.19,
+        "reconstruction_mse": 0.0001454281038678821,
+        "candidate_file": "mixed_p_19.pt"
+    },
+    {
+        "p": 0.2,
+        "reconstruction_mse": 0.0001404605169888255,
+        "candidate_file": "mixed_p_20.pt"
+    },
+    {
+        "p": 0.21,
+        "reconstruction_mse": 0.00013565343478720357,
+        "candidate_file": "mixed_p_21.pt"
+    },
+    {
+        "p": 0.22,
+        "reconstruction_mse": 0.0001310012655567184,
+        "candidate_file": "mixed_p_22.pt"
+    },
+    {
+        "p": 0.23,
+        "reconstruction_mse": 0.00012653948743380705,
+        "candidate_file": "mixed_p_23.pt"
+    },
+    {
+        "p": 0.24,
+        "reconstruction_mse": 0.00012222753404958448,
+        "candidate_file": "mixed_p_24.pt"
+    },
+    {
+        "p": 0.25,
+        "reconstruction_mse": 0.00011807192585212185,
+        "candidate_file": "mixed_p_25.pt"
+    },
+    {
+        "p": 0.26,
+        "reconstruction_mse": 0.00011412067038141248,
+        "candidate_file": "mixed_p_26.pt"
+    },
+    {
+        "p": 0.27,
+        "reconstruction_mse": 0.00011028313449050513,
+        "candidate_file": "mixed_p_27.pt"
+    },
+    {
+        "p": 0.28,
+        "reconstruction_mse": 0.00010663518317510037,
+        "candidate_file": "mixed_p_28.pt"
+    },
+    {
+        "p": 0.29,
+        "reconstruction_mse": 0.00010312570989223302,
+        "candidate_file": "mixed_p_29.pt"
+    },
+    {
+        "p": 0.3,
+        "reconstruction_mse": 9.979745758863153e-05,
+        "candidate_file": "mixed_p_30.pt"
+    },
+    {
+        "p": 0.31,
+        "reconstruction_mse": 9.659124022196203e-05,
+        "candidate_file": "mixed_p_31.pt"
+    },
+    {
+        "p": 0.32,
+        "reconstruction_mse": 9.354825064053642e-05,
+        "candidate_file": "mixed_p_32.pt"
+    },
+    {
+        "p": 0.33,
+        "reconstruction_mse": 9.070904929180455e-05,
+        "candidate_file": "mixed_p_33.pt"
+    },
+    {
+        "p": 0.34,
+        "reconstruction_mse": 8.802478553245168e-05,
+        "candidate_file": "mixed_p_34.pt"
+    },
+    {
+        "p": 0.35,
+        "reconstruction_mse": 8.553541336491306e-05,
+        "candidate_file": "mixed_p_35.pt"
+    },
+    {
+        "p": 0.36,
+        "reconstruction_mse": 8.319019259424536e-05,
+        "candidate_file": "mixed_p_36.pt"
+    },
+    {
+        "p": 0.37,
+        "reconstruction_mse": 8.098916454010838e-05,
+        "candidate_file": "mixed_p_37.pt"
+    },
+    {
+        "p": 0.38,
+        "reconstruction_mse": 7.895065756094136e-05,
+        "candidate_file": "mixed_p_38.pt"
+    },
+    {
+        "p": 0.39,
+        "reconstruction_mse": 7.707383703217334e-05,
+        "candidate_file": "mixed_p_39.pt"
+    },
+    {
+        "p": 0.4,
+        "reconstruction_mse": 7.536350042845905e-05,
+        "candidate_file": "mixed_p_40.pt"
+    },
+    {
+        "p": 0.41,
+        "reconstruction_mse": 7.382101511346337e-05,
+        "candidate_file": "mixed_p_41.pt"
+    },
+    {
+        "p": 0.42,
+        "reconstruction_mse": 7.2454143961882e-05,
+        "candidate_file": "mixed_p_42.pt"
+    },
+    {
+        "p": 0.43,
+        "reconstruction_mse": 7.123598239892023e-05,
+        "candidate_file": "mixed_p_43.pt"
+    },
+    {
+        "p": 0.44,
+        "reconstruction_mse": 7.018864657340243e-05,
+        "candidate_file": "mixed_p_44.pt"
+    },
+    {
+        "p": 0.45,
+        "reconstruction_mse": 6.92969246086279e-05,
+        "candidate_file": "mixed_p_45.pt"
+    },
+    {
+        "p": 0.46,
+        "reconstruction_mse": 6.856286186939267e-05,
+        "candidate_file": "mixed_p_46.pt"
+    },
+    {
+        "p": 0.47,
+        "reconstruction_mse": 6.799649624431221e-05,
+        "candidate_file": "mixed_p_47.pt"
+    },
+    {
+        "p": 0.48,
+        "reconstruction_mse": 6.759340075195736e-05,
+        "candidate_file": "mixed_p_48.pt"
+    },
+    {
+        "p": 0.49,
+        "reconstruction_mse": 6.735276752357936e-05,
+        "candidate_file": "mixed_p_49.pt"
+    }
+]

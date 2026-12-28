@@ -1,0 +1,6 @@
+zero_operand_rate,baseline_core_transitions,pa_clm_core_transitions,reduction_percent,functional_mismatches
+0,1370,1222,10.80,0
+25,1184,914,22.80,0
+50,998,610,38.88,0
+75,812,300,63.05,0
+100,622,0,100.00,0

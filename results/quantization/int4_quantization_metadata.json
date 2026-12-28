@@ -1,0 +1,9 @@
+{
+    "method": "per_channel_symmetric_int4",
+    "weight_bits": 4,
+    "quantized_layers": 35,
+    "quantized_weights": 28551104,
+    "original_weight_storage_MiB": 108.913818359375,
+    "packed_int4_storage_MiB": 13.614227294921875,
+    "average_layer_mse": 4.7765778457379125e-05
+}
